@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Mechanics (High School) — Interactive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <button id="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+        <aside id="sidebar">
+            <div id="sidebar-header">
+                <h1>Classical Mechanics</h1>
+                <p class="author">Halliday / 人教版 / 漆安慎</p>
+                <div id="progress-container">
+                    <div id="progress-bar"><div id="progress-fill"></div></div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="Search topics...">
+            </div>
+            <nav id="chapter-nav"></nav>
+            <div id="sidebar-footer"><p class="copyright-notice" style="font-size:0.7rem;color:#888;margin-top:12px;text-align:center;">&copy; 2026 Hengzhe Zhao · AGPL-3.0 &amp; Commercial</p>
+                <button id="reset-progress">Reset Progress</button>
+            </div>
+        </aside>
+        <main id="main-content">
+            <div id="welcome-screen">
+                <div class="welcome-hero">
+                    <h1>Classical Mechanics</h1>
+                    <h2>Newton's Laws, Energy, Momentum &amp; Gravitation</h2>
+                    <p class="welcome-description">
+                        Experience physics through stunning simulations. Drag objects, adjust forces,
+                        launch projectiles, and orbit planets — every law of motion comes alive.
+                    </p>
+                </div>
+                <div class="roadmap">
+                    <h3>What You'll Explore</h3>
+                    <div class="roadmap-parts">
+                        <div class="roadmap-part">
+                            <h4>Part A: Kinematics</h4>
+                            <ul>
+                                <li>Ch 0: Describing Motion</li>
+                                <li>Ch 1: Uniform Acceleration</li>
+                                <li>Ch 2: Free Fall &amp; Vertical Throw</li>
+                                <li>Ch 3: Projectile Motion</li>
+                                <li>Ch 4: Circular Motion</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part B: Forces &amp; Newton's Laws</h4>
+                            <ul>
+                                <li>Ch 5: Forces — Gravity, Springs, Friction</li>
+                                <li>Ch 6: Newton's First Law — Inertia</li>
+                                <li>Ch 7: Newton's Second Law — F=ma</li>
+                                <li>Ch 8: Newton's Third Law</li>
+                                <li>Ch 9: Friction Deep Dive</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part C: Work &amp; Energy</h4>
+                            <ul>
+                                <li>Ch 10: Work &amp; Power</li>
+                                <li>Ch 11: The Work-Energy Theorem</li>
+                                <li>Ch 12: Potential Energy &amp; Conservation</li>
+                                <li>Ch 13: Energy Conservation</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part D: Momentum</h4>
+                            <ul>
+                                <li>Ch 14: Momentum &amp; Impulse</li>
+                                <li>Ch 15: Conservation of Momentum</li>
+                                <li>Ch 16: Collisions</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part E: Gravitation</h4>
+                            <ul>
+                                <li>Ch 17: Universal Gravitation</li>
+                                <li>Ch 18: Kepler's Laws &amp; Orbits</li>
+                                <li>Ch 19: Escape Velocity &amp; Satellites</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="welcome-start">Select a chapter from the sidebar to launch your physics journey!</p>
+            </div>
+            <div id="chapter-content" style="display:none;">
+                <div id="chapter-header">
+                    <div id="chapter-number-badge"></div>
+                    <h1 id="chapter-title"></h1>
+                    <p id="chapter-subtitle"></p>
+                </div>
+                <div id="section-tabs"></div>
+                <div id="section-content"></div>
+                <div id="exercises-panel" style="display:none;">
+                    <h3>Exercises</h3>
+                    <div id="exercises-list"></div>
+                </div>
+                <div id="chapter-nav-buttons">
+                    <button id="prev-btn">&larr; Previous</button>
+                    <span id="section-indicator"></span>
+                    <button id="next-btn">Next &rarr;</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+    window.CHAPTER_MANIFEST = [
+        {number:0,  id:'ch00', title:'Describing Motion',                    file:'ch00-describing-motion'},
+        {number:1,  id:'ch01', title:'Uniform Acceleration',                 file:'ch01-uniform-accel'},
+        {number:2,  id:'ch02', title:'Free Fall & Vertical Throw',           file:'ch02-free-fall'},
+        {number:3,  id:'ch03', title:'Projectile Motion',                    file:'ch03-projectile'},
+        {number:4,  id:'ch04', title:'Circular Motion',                      file:'ch04-circular'},
+        {number:5,  id:'ch05', title:'Forces — Gravity, Springs, Friction',  file:'ch05-forces'},
+        {number:6,  id:'ch06', title:'Newton\'s First Law — Inertia',        file:'ch06-newton1'},
+        {number:7,  id:'ch07', title:'Newton\'s Second Law — F=ma',          file:'ch07-newton2'},
+        {number:8,  id:'ch08', title:'Newton\'s Third Law',                  file:'ch08-newton3'},
+        {number:9,  id:'ch09', title:'Friction Deep Dive',                   file:'ch09-friction'},
+        {number:10, id:'ch10', title:'Work & Power',                         file:'ch10-work-power'},
+        {number:11, id:'ch11', title:'The Work-Energy Theorem',              file:'ch11-work-energy'},
+        {number:12, id:'ch12', title:'Potential Energy & Conservation',       file:'ch12-potential-energy'},
+        {number:13, id:'ch13', title:'Energy Conservation',                   file:'ch13-energy-conservation'},
+        {number:14, id:'ch14', title:'Momentum & Impulse',                   file:'ch14-momentum'},
+        {number:15, id:'ch15', title:'Conservation of Momentum',             file:'ch15-momentum-conservation'},
+        {number:16, id:'ch16', title:'Collisions',                           file:'ch16-collisions'},
+        {number:17, id:'ch17', title:'Universal Gravitation',                file:'ch17-gravitation'},
+        {number:18, id:'ch18', title:'Kepler\'s Laws & Orbits',             file:'ch18-kepler'},
+        {number:19, id:'ch19', title:'Escape Velocity & Satellites',         file:'ch19-satellites'}
+    ];
+    </script>
+    <script src="viz-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
